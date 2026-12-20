@@ -1,0 +1,85 @@
+# Render blueprint: https://render.com/docs/blueprint-spec
+# One web service with a persistent disk (SQLite + images live on the disk).
+# Secrets marked "sync: false" are typed into the Render dashboard, never committed.
+services:
+  - type: web
+    name: onme
+    runtime: node
+    # Close to Indian shoppers. A service's region can't be changed after it's created.
+    region: singapore
+    # Let running try-ons finish when a deploy stops the old instance (the app waits 28 s).
+    maxShutdownDelaySeconds: 30
+    # No plan set: Render defaults to its smallest paid instance, which supports disks
+    # (the free tier does not). Change the instance size in the dashboard if needed.
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    disk:
+      name: onme-data
+      mountPath: /var/data
+      sizeGB: 5
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0 # Render routes traffic to the container; loopback would be unreachable
+      - key: TRUST_PROXY_HOPS
+        value: "1" # Render's load balancer sits in front of the app
+      - key: DATA_DIR
+        value: /var/data/db
+      - key: ASSETS_DIR
+        value: /var/data/assets
+      # Try-on AI: fashn, gemini or openai. Type only the chosen provider's key into the dashboard.
+      - key: AI_PROVIDER
+        sync: false
+      - key: FASHN_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: PUBLIC_BASE_URL
+        sync: false # e.g. https://shop.yourdomain.com
+      - key: DEMO_SHOP_SLUG
+        sync: false # link name of a real showcase shop for "See a live shop", e.g. silk-and-story-ab12
+      # Business facts for /privacy, /terms and /about (npm run check:launch lists missing ones).
+      - key: LEGAL_ENTITY_NAME
+        sync: false
+      - key: LEGAL_ADDRESS
+        sync: false
+      - key: LEGAL_CITY
+        sync: false
+      - key: LEGAL_EFFECTIVE_DATE
+        sync: false
+      - key: SUPPORT_EMAIL
+        sync: false
+      - key: GRIEVANCE_OFFICER_NAME
+        sync: false
+      - key: GRIEVANCE_EMAIL
+        sync: false
+      - key: CONTACT_WHATSAPP
+        sync: false
+      - key: LEGAL_PAGES_APPROVED
+        value: "false" # set to "true" after a lawyer's review
+      # Account emails (verify email, reset password). Set EMAIL_TRANSPORT to "resend" with a key.
+      - key: EMAIL_TRANSPORT
+        sync: false # "resend" in production; startup warns while it is "outbox"
+      - key: EMAIL_API_KEY
+        sync: false
+      - key: EMAIL_FROM
+        sync: false # e.g. OnMe <hello@yourdomain.com>, on a domain verified with the provider
+      # Payments. While RAZORPAY_MOCK is "true", production has online payments switched off.
+      - key: RAZORPAY_MOCK
+        value: "true"
+      - key: RAZORPAY_KEY_ID
+        sync: false
+      - key: RAZORPAY_KEY_SECRET
+        sync: false
+      - key: RAZORPAY_WEBHOOK_SECRET
+        sync: false
+      - key: RAZORPAY_PLAN_STARTER
+        sync: false # plan_… id of the ₹999 monthly plan made in the Razorpay dashboard
+      - key: RAZORPAY_PLAN_GROWTH
+        sync: false # plan_… id of the ₹2,499 monthly plan
