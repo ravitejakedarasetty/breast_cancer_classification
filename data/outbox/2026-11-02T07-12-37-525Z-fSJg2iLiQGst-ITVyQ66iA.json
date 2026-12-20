@@ -1,0 +1,7 @@
+{
+  "to": "shots-d-1793603557426@example.com",
+  "subject": "Confirm your email for OnMe",
+  "text": "Hi Screenshot Boutique,\n\nPlease confirm this is your email address for OnMe:\nhttp://localhost:4400/seller#verify=-_ijyntw6pf5iyNxiGAu3fn8oZlHrBIVpAd2vmhg4XM\n\nThe link works for 48 hours. If you didn't sign up, you can ignore this email.",
+  "html": "<!doctype html><html><body style=\"font-family:Arial,sans-serif;color:#1f2321;line-height:1.5;max-width:520px;margin:0 auto;padding:24px\"><p style=\"margin:0 0 16px\">Hi Screenshot Boutique,</p><p style=\"margin:0 0 16px\">Please confirm this is your email address for OnMe.</p><p style=\"margin:0 0 16px\">The link works for 48 hours. If you didn't sign up, you can ignore this email.</p><p style=\"margin:24px 0\"><a href=\"http://localhost:4400/seller#verify=-_ijyntw6pf5iyNxiGAu3fn8oZlHrBIVpAd2vmhg4XM\" style=\"background:#1f2321;color:#ffffff;padding:12px 20px;border-radius:8px;text-decoration:none;display:inline-block\">Confirm my email</a></p><p style=\"margin:0;color:#5c625f;font-size:14px\">If the button doesn't work, copy this link into your browser:<br>http://localhost:4400/seller#verify=-_ijyntw6pf5iyNxiGAu3fn8oZlHrBIVpAd2vmhg4XM</p></body></html>",
+  "from": "OnMe <hello@onme.local>"
+}
